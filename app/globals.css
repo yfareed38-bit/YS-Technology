@@ -1,0 +1,179 @@
+/* app/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: hsl(250, 84%, 54%);
+  --color-primary-50: hsl(250, 84%, 95%);
+  --color-primary-100: hsl(250, 84%, 90%);
+  --color-primary-200: hsl(250, 84%, 80%);
+  --color-primary-300: hsl(250, 84%, 70%);
+  --color-primary-400: hsl(250, 84%, 60%);
+  --color-primary-500: hsl(250, 84%, 50%);
+  --color-primary-600: hsl(250, 84%, 40%);
+  --color-primary-700: hsl(250, 84%, 30%);
+  --color-primary-800: hsl(250, 84%, 20%);
+  --color-primary-900: hsl(250, 84%, 10%);
+
+  --color-accent: hsl(320, 85%, 60%);
+  --color-accent-50: hsl(320, 85%, 95%);
+  --color-accent-100: hsl(320, 85%, 90%);
+  --color-accent-200: hsl(320, 85%, 80%);
+  --color-accent-300: hsl(320, 85%, 70%);
+  --color-accent-400: hsl(320, 85%, 60%);
+  --color-accent-500: hsl(320, 85%, 50%);
+  --color-accent-600: hsl(320, 85%, 40%);
+  --color-accent-700: hsl(320, 85%, 30%);
+  --color-accent-800: hsl(320, 85%, 20%);
+  --color-accent-900: hsl(320, 85%, 10%);
+}
+
+@layer base {
+  :root {
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Premium Indigo-Violet palette */
+    --color-primary-hsl: 250, 84%, 54%;
+    --color-accent-hsl: 320, 85%, 60%;
+    
+    /* Background gradients */
+    --bg-gradient-start: #f8fafc;
+    --bg-gradient-end: #e2e8f0;
+  }
+  
+  .dark {
+    --bg-gradient-start: #090d16;
+    --bg-gradient-end: #030509;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-gradient-start);
+    color: #0f172a;
+    font-family: var(--font-body);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    color: #f1f5f9;
+    background-color: var(--bg-gradient-start);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glowing Decorative Blobs */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  mix-blend-mode: screen;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dark .glow-blob {
+  opacity: 0.25;
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Custom premium hover cards */
+.interactive-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(99,102,241,0.4), rgba(236,72,153,0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.25);
+}
+
+.interactive-card:hover::after {
+  opacity: 1;
+}
+
+/* Text Selection Glow */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: inherit;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.1); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
