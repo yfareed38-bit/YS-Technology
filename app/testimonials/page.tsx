@@ -3,7 +3,10 @@
 
 import { useState } from "react";
 import Seo from "@/utils/seo";
+import PageBanner from "@/components/PageBanner";
+import ScrollReveal from "@/components/ScrollReveal";
 import { StarIcon } from "@heroicons/react/20/solid";
+import { ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 
 interface Testimonial {
   name: string;
@@ -57,6 +60,21 @@ const testimonialsData: Testimonial[] = [
   },
 ];
 
+const avatarGradients = [
+  "from-blue-500 to-indigo-600",
+  "from-violet-500 to-purple-600",
+  "from-orange-500 to-amber-500",
+  "from-rose-500 to-pink-600",
+  "from-green-500 to-emerald-600",
+];
+
+const categoryFilters = [
+  { id: "all",         label: "All Reviews" },
+  { id: "development", label: "Software & Web" },
+  { id: "marketing",   label: "SEO & PPC" },
+  { id: "ai",          label: "AI & ML" },
+];
+
 export default function TestimonialsPage() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
@@ -70,75 +88,73 @@ export default function TestimonialsPage() {
         title="Client Reviews & Testimonials – YS Technology"
         description="Read real client testimonials and performance ratings detailing custom software and SEO campaigns."
       />
-      <section className="py-20 relative overflow-hidden">
-        {/* Backdrop glow */}
-        <div className="glow-blob bg-indigo-500 w-[500px] h-[500px] bottom-10 right-10" />
 
-        <div className="container mx-auto px-4 max-w-5xl relative z-10">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-black mb-4">
-              Client{" "}
-              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Reviews & Success
-              </span>
-            </h1>
-            <p className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-              Read how we assist clients worldwide to automate their operations and rank in global markets.
-            </p>
-          </div>
+      <PageBanner
+        title="Client Reviews & Success"
+        accentWord="Reviews & Success"
+        subtitle="Read how we assist clients worldwide to automate their operations and rank in global markets."
+        breadcrumbs={[{ label: "Testimonials" }]}
+      />
 
-          {/* Filtering buttons */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {[
-              { id: "all", label: "All Reviews" },
-              { id: "development", label: "Software & Web" },
-              { id: "marketing", label: "SEO & PPC" },
-              { id: "ai", label: "AI & ML" },
-            ].map((filt) => (
-              <button
-                key={filt.id}
-                onClick={() => setActiveFilter(filt.id)}
-                className={`rounded-full px-5 py-2 text-xs font-extrabold tracking-wider uppercase transition duration-300 ${
-                  activeFilter === filt.id
-                    ? "bg-slate-800 dark:bg-white text-white dark:text-slate-900 shadow-md"
-                    : "bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-850 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-800"
-                }`}
-              >
-                {filt.label}
-              </button>
-            ))}
-          </div>
+      <section className="py-20 bg-white dark:bg-navy">
+        <div className="max-w-5xl mx-auto px-6">
+          {/* Filters */}
+          <ScrollReveal>
+            <div className="flex flex-wrap justify-center gap-2 mb-12">
+              {categoryFilters.map((filt) => (
+                <button
+                  key={filt.id}
+                  onClick={() => setActiveFilter(filt.id)}
+                  className={`rounded-full px-5 py-2 text-sm font-bold transition-all duration-300 border ${
+                    activeFilter === filt.id
+                      ? "bg-gradient-to-r from-primary to-accent text-white border-transparent shadow-brand-sm"
+                      : "border-slate-200 dark:border-white/8 bg-white dark:bg-white/3 text-slate-600 dark:text-slate-400 hover:border-primary/25 hover:text-primary dark:hover:text-accent"
+                  }`}
+                >
+                  {filt.label}
+                </button>
+              ))}
+            </div>
+          </ScrollReveal>
 
-          {/* Grid display */}
+          {/* Testimonial Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filtered.map((t) => (
-              <div
-                key={t.name}
-                className="glass-panel rounded-3xl p-8 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex gap-1 mb-4">
-                    {Array.from({ length: t.rating }).map((_, i) => (
-                      <StarIcon key={i} className="h-5 w-5 text-yellow-400" />
-                    ))}
+            {filtered.map((t, i) => {
+              const gradient = avatarGradients[i % avatarGradients.length];
+              return (
+                <ScrollReveal key={t.name} delay={i * 80} direction="up">
+                  <div className="group flex flex-col justify-between h-full p-7 rounded-2xl border border-slate-100 dark:border-white/6 bg-white dark:bg-navy-800 hover:border-primary/20 hover:shadow-brand-md transition-all duration-300">
+                    {/* Quote icon */}
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="flex gap-1">
+                          {Array.from({ length: t.rating }).map((_, j) => (
+                            <StarIcon key={j} className="h-4 w-4 text-amber-400" />
+                          ))}
+                        </div>
+                        <ChatBubbleLeftRightIcon className="h-6 w-6 text-primary/20 dark:text-accent/20" />
+                      </div>
+                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mb-6 italic">
+                        "{t.quote}"
+                      </p>
+                    </div>
+
+                    {/* Author row */}
+                    <div className="flex items-center gap-3 pt-5 border-t border-slate-100 dark:border-white/5">
+                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center text-white font-black text-base shrink-0`}>
+                        {t.name[0]}
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-slate-900 dark:text-white">{t.name}</p>
+                        <p className="text-xs text-slate-400">
+                          {t.role}, <span className="text-primary dark:text-accent font-semibold">{t.company}</span>
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-sm leading-relaxed italic text-slate-600 dark:text-slate-300 mb-6">
-                    “{t.quote}”
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 border-t border-slate-200/60 dark:border-slate-800/80 pt-4">
-                  <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-black text-slate-500">
-                    {t.name[0]}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-800 dark:text-white">{t.name}</h4>
-                    <p className="text-xs text-slate-400">
-                      {t.role}, <span className="text-primary dark:text-accent font-semibold">{t.company}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
