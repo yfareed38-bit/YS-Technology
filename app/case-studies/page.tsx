@@ -9,13 +9,15 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/20/solid";
 import { TrophyIcon, ChartBarIcon } from "@heroicons/react/24/outline";
 
-const industryColors: Record<string, string> = {
-  "E-Commerce":   "from-amber-500 to-orange-500",
-  "Healthcare":   "from-rose-500 to-pink-600",
-  "FinTech":      "from-blue-500 to-indigo-600",
-  "SaaS":         "from-violet-500 to-purple-600",
-  "Logistics":    "from-cyan-500 to-teal-600",
-  "Education":    "from-green-500 to-emerald-600",
+// Derive gradient color and label from slug since CaseStudy type has no industry field
+const slugColorMap: Record<string, string> = {
+  "ecommerce-platform-growth":       "from-amber-500 to-orange-500",
+  "healthcare-telemetry-dashboard":  "from-rose-500 to-pink-600",
+};
+
+const slugLabelMap: Record<string, string> = {
+  "ecommerce-platform-growth":       "E-Commerce",
+  "healthcare-telemetry-dashboard":  "Healthcare",
 };
 
 export default function CaseStudies() {
@@ -46,7 +48,8 @@ export default function CaseStudies() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {caseStudies.map((cs, i) => {
-              const color = industryColors[cs.industry] || "from-slate-500 to-slate-700";
+              const color = slugColorMap[cs.slug] || "from-slate-500 to-slate-700";
+              const label = slugLabelMap[cs.slug] || "Case Study";
               return (
                 <ScrollReveal key={cs.slug} delay={i * 80} direction="up">
                   <Link href={`/case-studies/${cs.slug}`}
@@ -61,9 +64,7 @@ export default function CaseStudies() {
                         <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-white shadow-sm group-hover:scale-110 transition-transform`}>
                           <TrophyIcon className="h-5 w-5" />
                         </div>
-                        <div>
-                          <span className="tag-badge">{cs.industry || "Case Study"}</span>
-                        </div>
+                        <span className="tag-badge">{label}</span>
                         <ArrowRightIcon className="h-4 w-4 text-slate-300 dark:text-slate-600 opacity-0 group-hover:opacity-100 ml-auto transition-opacity" />
                       </div>
 
@@ -71,12 +72,10 @@ export default function CaseStudies() {
                         {cs.title}
                       </h3>
 
-                      {/* Challenge / Result */}
-                      {cs.challenge && (
-                        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 line-clamp-2">
-                          <span className="font-semibold text-slate-700 dark:text-slate-300">Challenge: </span>{cs.challenge}
-                        </p>
-                      )}
+                      {/* Problem statement (cs.problem exists on CaseStudy type) */}
+                      <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 line-clamp-2">
+                        <span className="font-semibold text-slate-700 dark:text-slate-300">Challenge: </span>{cs.problem}
+                      </p>
 
                       <div className="mt-auto pt-5 border-t border-slate-100 dark:border-white/5 flex items-center gap-2">
                         <ChartBarIcon className="h-4 w-4 text-green-500 shrink-0" />
